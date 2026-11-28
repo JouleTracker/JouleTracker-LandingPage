@@ -206,7 +206,7 @@ onScrollNav();
 
 /* ---------------- Active section ---------------- */
 
-const NAV_IDS = ["inicio", "solucion", "como-funciona", "planes", "testimonios", "faq", "contacto"];
+const NAV_IDS = ["inicio", "solucion", "como-funciona", "beneficios", "planes", "testimonios", "faq", "contacto"];
 const navLinks = document.querySelectorAll(".nav__link[data-nav]");
 
 const sectionObserver = new IntersectionObserver(

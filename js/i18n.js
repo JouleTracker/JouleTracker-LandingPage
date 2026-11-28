@@ -15,6 +15,7 @@ export const translations = {
       inicio: "Inicio",
       solucion: "Solución",
       comoFunciona: "Cómo funciona",
+      beneficios: "Beneficios",
       planes: "Planes",
       testimonios: "Testimonios",
       faq: "FAQ",
@@ -176,12 +177,12 @@ export const translations = {
     benefits: {
       eyebrow: "Beneficios",
       title: "Más claridad. Mejores decisiones.",
-      subtitle: "Cuatro razones para darle un orden real a tu consumo.",
+      subtitle: "Descubre cómo ahorrar energía, reducir gastos eléctricos y tomar mejores decisiones.",
       items: [
         { title: "Visibilidad", desc: "Comprende mejor cómo se distribuye tu consumo." },
         { title: "Control", desc: "Ten la información organizada en un solo lugar." },
         { title: "Análisis", desc: "Identifica tendencias y cambios en el consumo." },
-        { title: "Eficiencia", desc: "Detecta oportunidades para utilizar mejor la energía." },
+        { title: "Eficiencia", desc: "Identifica oportunidades de ahorro y reduce el consumo energético innecesario." },
       ],
     },
     pricing: {
@@ -509,6 +510,7 @@ export const translations = {
       inicio: "Home",
       solucion: "Solution",
       comoFunciona: "How it works",
+      beneficios: "Benefits",
       planes: "Plans",
       testimonios: "Testimonials",
       faq: "FAQ",
@@ -670,12 +672,12 @@ export const translations = {
     benefits: {
       eyebrow: "Benefits",
       title: "More clarity. Better decisions.",
-      subtitle: "Four reasons to bring real order to your consumption.",
+      subtitle: "Discover how to save energy, reduce electricity costs, and make better decisions.",
       items: [
         { title: "Visibility", desc: "Better understand how your consumption is distributed." },
         { title: "Control", desc: "Keep the information organized in one place." },
         { title: "Analysis", desc: "Identify trends and changes in consumption." },
-        { title: "Efficiency", desc: "Spot opportunities to make better use of energy." },
+        { title: "Efficiency", desc: "Identify energy-saving opportunities and reduce unnecessary energy consumption." },
       ],
     },
     pricing: {
