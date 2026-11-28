@@ -180,10 +180,10 @@ export const translations = {
       title: "Más claridad. Mejores decisiones.",
       subtitle: "Descubre cómo ahorrar energía, reducir gastos eléctricos y tomar mejores decisiones.",
       items: [
-        { title: "Visibilidad", desc: "Comprende mejor cómo se distribuye tu consumo." },
-        { title: "Control", desc: "Ten la información organizada en un solo lugar." },
-        { title: "Análisis", desc: "Identifica tendencias y cambios en el consumo." },
-        { title: "Eficiencia", desc: "Identifica oportunidades de ahorro y reduce el consumo energético innecesario." },
+        { title: "Visibilidad", desc: "Identifica los dispositivos y espacios que concentran el mayor consumo eléctrico." },
+        { title: "Control", desc: "Supervisa tu consumo y recibe alertas para detectar gastos energéticos innecesarios." },
+        { title: "Análisis", desc: "Compara periodos de consumo e identifica patrones para tomar mejores decisiones." },
+        { title: "Eficiencia", desc: "Aplica recomendaciones de eficiencia energética para reducir desperdicios y gastos eléctricos." },
       ],
     },
     pricing: {
@@ -678,10 +678,10 @@ export const translations = {
       title: "More clarity. Better decisions.",
       subtitle: "Discover how to save energy, reduce electricity costs, and make better decisions.",
       items: [
-        { title: "Visibility", desc: "Better understand how your consumption is distributed." },
-        { title: "Control", desc: "Keep the information organized in one place." },
-        { title: "Analysis", desc: "Identify trends and changes in consumption." },
-        { title: "Efficiency", desc: "Identify energy-saving opportunities and reduce unnecessary energy consumption." },
+        { title: "Visibility", desc: "Identify the devices and spaces with the highest electricity consumption." },
+        { title: "Control", desc: "Monitor your energy consumption and receive alerts to detect unnecessary energy usage." },
+        { title: "Analysis", desc: "Compare consumption periods and identify patterns to make better decisions." },
+        { title: "Efficiency", desc: "Apply energy efficiency recommendations to reduce waste and electricity costs." },
       ],
     },
     pricing: {
