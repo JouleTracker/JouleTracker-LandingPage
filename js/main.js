@@ -206,7 +206,7 @@ onScrollNav();
 
 /* ---------------- Active section ---------------- */
 
-const NAV_IDS = ["inicio", "solucion", "como-funciona", "beneficios", "planes", "testimonios", "faq", "contacto"];
+const NAV_IDS = ["inicio", "solucion", "como-funciona", "beneficios", "segmentos", "planes", "testimonios", "faq", "contacto"];
 const navLinks = document.querySelectorAll(".nav__link[data-nav]");
 
 const sectionObserver = new IntersectionObserver(
@@ -558,3 +558,67 @@ document.getElementById("contact-again").addEventListener("click", () => {
   form.hidden = false;
   fieldEl("name").focus();
 });
+
+/* ---------------- Segment tabs (US-39) ---------------- */
+
+function initSegmentTabs() {
+  const tablist = document.getElementById("segment-tabs");
+  if (!tablist) return;
+
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(tab =>
+    document.getElementById(tab.getAttribute("aria-controls"))
+  );
+
+  if (!tabs.length || panels.some(panel => !panel)) return;
+
+  function activateTab(index, focus = false) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+
+      panels[i].hidden = !active;
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", tab.id);
+      panels[i].tabIndex = 0;
+    });
+
+    if (focus) tabs[index].focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(index));
+
+    tab.addEventListener("keydown", event => {
+      let next = index;
+
+      switch (event.key) {
+        case "ArrowRight":
+          next = (index + 1) % tabs.length;
+          break;
+        case "ArrowLeft":
+          next = (index - 1 + tabs.length) % tabs.length;
+          break;
+        case "Home":
+          next = 0;
+          break;
+        case "End":
+          next = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      event.preventDefault();
+      activateTab(next, true);
+    });
+  });
+
+  activateTab(0);
+  tablist.hidden = false;
+  tablist.closest(".segments").classList.add("segments--tabbed");
+}
+
+initSegmentTabs();

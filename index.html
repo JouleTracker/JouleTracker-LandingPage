@@ -158,6 +158,7 @@
           <a href="#solucion" data-scroll class="nav__link" data-nav="solucion" data-i18n="nav.solucion">Solución</a>
           <a href="#como-funciona" data-scroll class="nav__link" data-nav="como-funciona" data-i18n="nav.comoFunciona">Cómo funciona</a>
           <a href="#beneficios" data-scroll class="nav__link" data-nav="beneficios" data-i18n="nav.beneficios">Beneficios</a>
+          <a href="#segmentos" data-scroll class="nav__link" data-nav="segmentos" data-i18n="nav.segmentos">Segmentos</a>
           <a href="#planes" data-scroll class="nav__link" data-nav="planes" data-i18n="nav.planes">Planes</a>
           <a href="#testimonios" data-scroll class="nav__link" data-nav="testimonios" data-i18n="nav.testimonios">Testimonios</a>
           <a href="#faq" data-scroll class="nav__link" data-nav="faq" data-i18n="nav.faq">FAQ</a>
@@ -191,6 +192,7 @@
           <a href="#solucion" data-scroll data-i18n="nav.solucion">Solución</a>
           <a href="#como-funciona" data-scroll data-i18n="nav.comoFunciona">Cómo funciona</a>
           <a href="#beneficios" data-scroll data-i18n="nav.beneficios">Beneficios</a>
+          <a href="#segmentos" data-scroll data-i18n="nav.segmentos">Segmentos</a>
           <a href="#planes" data-scroll data-i18n="nav.planes">Planes</a>
           <a href="#testimonios" data-scroll data-i18n="nav.testimonios">Testimonios</a>
           <a href="#faq" data-scroll data-i18n="nav.faq">FAQ</a>
@@ -683,8 +685,12 @@
             <p class="section-head__sub" data-i18n="segments.subtitle">Elige tu perfil para crear tu cuenta con la experiencia adaptada desde el primer día.</p>
           </div>
 
+          <div class="segments__tabs" id="segment-tabs" role="tablist" hidden aria-label="Segmentos" data-i18n-attr="aria-label:segments.eyebrow">
+  <button type="button" id="tab-home" role="tab" aria-controls="panel-home" aria-selected="true" data-i18n="segments.tabHome">Hogares</button>
+  <button type="button" id="tab-business" role="tab" aria-controls="panel-business" aria-selected="false" tabindex="-1" data-i18n="segments.tabBusiness">MYPEs</button>
+</div>
           <div class="segments__grid">
-            <article class="segment-card" data-reveal>
+            <article class="segment-card" id="panel-home">
               <div>
                 <span class="segment-card__badge" data-i18n="segments.homeowner.badge">Hogar</span>
                 <h3 class="segment-card__title" data-i18n="segments.homeowner.title">Jefes de Hogar</h3>
@@ -706,7 +712,7 @@
               </a>
             </article>
 
-            <article class="segment-card segment-card--business" data-reveal style="--rd:.1s">
+            <article class="segment-card segment-card--business" id="panel-business">
               <div>
                 <span class="segment-card__badge" data-i18n="segments.business.badge">MYPE / Negocio</span>
                 <h3 class="segment-card__title" data-i18n="segments.business.title">MYPEs y Negocios</h3>
@@ -1359,15 +1365,15 @@
 </ul>
           </div>
           <nav class="footer__col" aria-label="Producto">
-            <h3 class="footer__title" data-i18n="footer.product">Producto</h3>
-            <ul>
-              <li><a href="#solucion" data-scroll data-i18n="nav.solucion">Solución</a></li>
-              <li><a href="#como-funciona" data-scroll data-i18n="nav.comoFunciona">Cómo funciona</a></li>
-              <li><a href="#beneficios" data-scroll data-i18n="nav.beneficios">Beneficios</a>
-          <a href="#planes" data-scroll data-i18n="nav.planes">Planes</a></li>
-              <li><a href="#beneficios" data-scroll data-i18n="footer.benefits">Beneficios</a></li>
-            </ul>
-          </nav>
+  <h3 class="footer__title" data-i18n="footer.product">Producto</h3>
+  <ul>
+    <li><a href="#solucion" data-scroll data-i18n="nav.solucion">Solución</a></li>
+    <li><a href="#como-funciona" data-scroll data-i18n="nav.comoFunciona">Cómo funciona</a></li>
+    <li><a href="#beneficios" data-scroll data-i18n="footer.benefits">Beneficios</a></li>
+    <li><a href="#segmentos" data-scroll data-i18n="nav.segmentos">Segmentos</a></li>
+    <li><a href="#planes" data-scroll data-i18n="nav.planes">Planes</a></li>
+  </ul>
+</nav>
           <nav class="footer__col" aria-label="Recursos">
             <h3 class="footer__title" data-i18n="footer.resources">Recursos</h3>
             <ul>

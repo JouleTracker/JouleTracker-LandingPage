@@ -16,6 +16,7 @@ export const translations = {
       solucion: "Solución",
       comoFunciona: "Cómo funciona",
       beneficios: "Beneficios",
+      segmentos: "Segmentos",
       planes: "Planes",
       testimonios: "Testimonios",
       faq: "FAQ",
@@ -393,6 +394,8 @@ export const translations = {
     },
     segments: {
       eyebrow: "Segmentos objetivo",
+      tabHome: "Hogares",
+      tabBusiness: "MYPEs",
       title: "Diseñado para hogares y MYPEs",
       subtitle: "Elige tu perfil para crear tu cuenta con la experiencia adaptada desde el primer día.",
       homeowner: {
@@ -511,6 +514,7 @@ export const translations = {
       solucion: "Solution",
       comoFunciona: "How it works",
       beneficios: "Benefits",
+      segmentos: "Segments",
       planes: "Plans",
       testimonios: "Testimonials",
       faq: "FAQ",
@@ -888,6 +892,8 @@ export const translations = {
     },
     segments: {
       eyebrow: "Target segments",
+      tabHome: "Homes",
+      tabBusiness: "SMBs",
       title: "Built for homes and SMBs",
       subtitle: "Choose your profile to create an account tailored to your setup from day one.",
       homeowner: {
