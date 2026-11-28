@@ -1,0 +1,146 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+
+const html = fs.readFileSync(
+  path.join(root, "index.html"), "utf8"
+);
+
+const js = fs.readFileSync(
+  path.join(root, "js/main.js"), "utf8"
+);
+
+const i18n = fs.readFileSync(
+  path.join(root, "js/i18n.js"), "utf8"
+);
+
+test("US-07: Benefits section and navigation exist", () => {
+  assert.match(html, /id="beneficios"/);
+  assert.match(html, /data-nav="beneficios"/);
+
+  const drawer = html.match(
+    /<nav class="drawer__links"[\s\S]*?<\/nav>/
+  );
+
+  assert.ok(drawer);
+  assert.match(drawer[0], /href="#beneficios"/);
+});
+
+test("US-39: Segments navigation exists", () => {
+  assert.match(html, /id="segmentos"/);
+  assert.match(html, /data-nav="segmentos"/);
+
+  const drawer = html.match(
+    /<nav class="drawer__links"[\s\S]*?<\/nav>/
+  );
+
+  const footer = html.match(
+    /<footer class="footer"[\s\S]*?<\/footer>/
+  );
+
+  assert.ok(drawer);
+  assert.ok(footer);
+  assert.match(drawer[0], /href="#segmentos"/);
+  assert.match(footer[0], /href="#segmentos"/);
+});
+
+test("Registration links preserve account types", () => {
+  assert.match(html, /accountType=homeowner/);
+  assert.match(html, /accountType=business/);
+});
+
+test("Benefits and segments have bilingual translations", async () => {
+  const url = "data:text/javascript;base64," +
+    Buffer.from(i18n).toString("base64");
+
+  const { translations } = await import(url);
+
+  const languages = Object.values(translations);
+  assert.ok(languages.length >= 2);
+
+  for (const language of languages) {
+    assert.ok(language.nav.beneficios);
+    assert.ok(language.nav.segmentos);
+    assert.ok(language.segments.tabHome);
+    assert.ok(language.segments.tabBusiness);
+    assert.equal(language.benefits.items.length, 4);
+  }
+});
+
+test("Segment tabs switch panels and support keyboard navigation", () => {
+  function element(id) {
+    return {
+      id,
+      hidden: false,
+      attributes: {},
+      listeners: {},
+      setAttribute(key, value) {
+        this.attributes[key] = value;
+      },
+      getAttribute(key) {
+        return this.attributes[key];
+      },
+      addEventListener(key, handler) {
+        this.listeners[key] = handler;
+      },
+      focus() {
+        this.focused = true;
+      }
+    };
+  }
+
+  const home = element("tab-home");
+  const business = element("tab-business");
+  const panelHome = element("panel-home");
+  const panelBusiness = element("panel-business");
+
+  home.setAttribute("aria-controls", "panel-home");
+  business.setAttribute("aria-controls", "panel-business");
+
+  const tablist = {
+    hidden: true,
+    querySelectorAll: () => [home, business],
+    closest: () => ({ classList: { add() {} } })
+  };
+
+  const elements = {
+    "segment-tabs": tablist,
+    "panel-home": panelHome,
+    "panel-business": panelBusiness
+  };
+
+  const source = js.match(
+    /function initSegmentTabs\(\) \{[\s\S]*?\n\}\s*initSegmentTabs\(\);/
+  );
+
+  assert.ok(source);
+
+  vm.runInNewContext(source[0], {
+    document: {
+      getElementById: id => elements[id]
+    }
+  });
+
+  assert.equal(tablist.hidden, false);
+  assert.equal(panelHome.hidden, false);
+  assert.equal(panelBusiness.hidden, true);
+
+  business.listeners.click();
+
+  assert.equal(panelHome.hidden, true);
+  assert.equal(panelBusiness.hidden, false);
+  assert.equal(business.attributes["aria-selected"], "true");
+
+  business.listeners.keydown({
+    key: "ArrowLeft",
+    preventDefault() {}
+  });
+
+  assert.equal(panelHome.hidden, false);
+  assert.equal(panelBusiness.hidden, true);
+  assert.equal(home.focused, true);
+});
