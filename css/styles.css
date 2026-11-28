@@ -3672,3 +3672,57 @@ body.drawer-open {
     padding-inline: 8px;
   }
 }
+
+
+/* ---------- Responsive navigation improvements ---------- */
+
+.drawer__panel {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.drawer__panel > * {
+  flex-shrink: 0;
+}
+
+.nav__burger {
+  flex-shrink: 0;
+}
+
+.nav__actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .nav__signin,
+  .nav__cta {
+    display: none;
+  }
+
+  .nav__inner {
+    gap: 10px;
+  }
+
+  .nav__actions {
+    gap: 8px;
+  }
+
+  .drawer__panel {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .drawer__links a {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-height: 700px) {
+  .drawer__panel {
+    gap: 12px;
+  }
+
+  .drawer__links {
+    gap: 2px;
+  }
+}
