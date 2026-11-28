@@ -3726,3 +3726,85 @@ body.drawer-open {
     gap: 2px;
   }
 }
+
+
+/* ---------- Segment tabs visual enhancements ---------- */
+
+.segments__tabs {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  gap: 6px;
+  background: var(--paper);
+  border: 1px solid var(--ink-200);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.segments__tabs button {
+  min-width: 140px;
+  border-color: transparent;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.segments__tabs button[aria-selected="false"]:hover {
+  background: var(--primary-50);
+  color: var(--primary);
+}
+
+.segments__tabs button[aria-selected="true"] {
+  box-shadow: 0 4px 12px rgb(33 64 41 / 0.18);
+}
+
+.segments--tabbed .segment-card {
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 20px;
+  border-top: 4px solid var(--primary);
+}
+
+.segments--tabbed .segment-card:not([hidden]) {
+  animation: segmentFadeIn 0.3s ease both;
+}
+
+.segments--tabbed .segment-card__title {
+  font-size: clamp(24px, 3vw, 30px);
+}
+
+.segments--tabbed .segment-card__list {
+  gap: 14px;
+}
+
+@keyframes segmentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .segments__tabs {
+    width: 100%;
+  }
+
+  .segments__tabs button {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segments--tabbed .segment-card:not([hidden]) {
+    animation: none;
+  }
+
+  .segments__tabs button {
+    transition: none;
+  }
+}
