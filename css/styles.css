@@ -778,7 +778,7 @@ body.drawer-open {
     inset: var(--nav-h) 0 0;
     height: auto;
     background-position: right bottom;
-    background-size: 110% auto;
+    background-size: contain;
     opacity: 1;
     -webkit-mask-image: linear-gradient(to right, transparent 30%, #000 48%);
     mask-image: linear-gradient(to right, transparent 30%, #000 48%);
