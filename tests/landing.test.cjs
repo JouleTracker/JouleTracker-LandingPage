@@ -166,9 +166,10 @@ test("Frontend auth links and ES/EN language switcher are preserved", () => {
 });
 
 test("320px responsive layout and reduced-motion animations are configured", () => {
+  assert.doesNotMatch(html, /hero__scroll/);
+  assert.doesNotMatch(css, /hero__scroll/);
   assert.match(css, /html\s*\{[\s\S]*overflow-x:\s*hidden/);
   assert.match(css, /@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*\.dash__kpis\s*\{[\s\S]*grid-template-columns:\s*1fr/);
-  assert.match(css, /@keyframes\s+scroll-float/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(js, /IntersectionObserver/);
 });

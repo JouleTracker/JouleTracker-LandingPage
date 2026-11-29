@@ -940,93 +940,6 @@ body.drawer-open {
   gap: 14px;
 }
 
-.hero__scroll {
-  position: relative;
-  z-index: 3;
-  margin-top: auto;
-  padding-top: clamp(24px, 4vw, 44px);
-  display: flex;
-  justify-content: center;
-}
-
-.hero__scroll-btn {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: rgba(248, 251, 249, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(33, 64, 41, 0.14);
-  box-shadow: 0 6px 20px -10px rgb(15 23 42 / 0.14);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-700);
-  animation: scroll-float 2.8s ease-in-out infinite;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
-    background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-
-.hero__scroll-btn:hover {
-  color: var(--primary);
-  border-color: var(--primary-100);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 10px 26px -10px rgb(33 64 41 / 0.22);
-}
-
-@keyframes scroll-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.mouse {
-  width: 22px;
-  height: 34px;
-  border: 2px solid var(--ink-400);
-  border-radius: 12px;
-  display: inline-flex;
-  justify-content: center;
-  padding-top: 6px;
-}
-
-.mouse__wheel {
-  width: 3px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--primary);
-  animation: mouse-wheel 1.8s ease-in-out infinite;
-}
-
-@keyframes mouse-wheel {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  60% {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mouse__wheel {
-    animation: none;
-  }
-}
-
 /* ---------- Mock (hero dashboard card) ---------- */
 .hero__mock {
   position: relative;
@@ -3945,12 +3858,6 @@ body.drawer-open {
     justify-content: center;
   }
 
-  .hero__scroll-btn {
-    padding: 8px 14px;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-  }
-
   .section {
     padding-block: 56px;
   }
@@ -4179,9 +4086,7 @@ body.drawer-open {
   .feature-card,
   .t-card,
   .btn,
-  .btn__icon,
-  .hero__scroll-btn,
-  .mouse__wheel {
+  .btn__icon {
     transition: none !important;
     animation: none !important;
     transform: none !important;
