@@ -270,14 +270,17 @@
       </button>
     </div>
   </div>
-</div>
 
-        <div class="hero__scroll">
-          <button type="button" class="hero__scroll-btn" data-scroll-to="solucion" data-i18n-attr="aria-label:hero.scroll" aria-label="Desliza para explorar">
-            <span data-i18n="hero.scroll">Desliza para explorar</span>
-            <span class="mouse" aria-hidden="true"><span class="mouse__wheel"></span></span>
-          </button>
-        </div>
+  <div class="hero__visual" data-reveal style="--rd:.12s">
+    <img
+      src="./images/DashboardJouletracker.png"
+      alt="JouleTracker dashboard preview"
+      class="hero__mockup-img"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+</div>
       </section>
 
       <!-- ===== Trust ===== -->
@@ -685,11 +688,11 @@
             <p class="section-head__sub" data-i18n="segments.subtitle">Elige tu perfil para crear tu cuenta con la experiencia adaptada desde el primer día.</p>
           </div>
 
-          <div class="segments__tabs" id="segment-tabs" role="tablist" hidden aria-label="Segmentos" data-i18n-attr="aria-label:segments.eyebrow">
+          <div class="segments__tabs" id="segment-tabs" role="tablist" hidden aria-label="Segmentos" data-i18n-attr="aria-label:segments.eyebrow" data-reveal>
   <button type="button" id="tab-home" role="tab" aria-controls="panel-home" aria-selected="true" data-i18n="segments.tabHome">Hogares</button>
   <button type="button" id="tab-business" role="tab" aria-controls="panel-business" aria-selected="false" tabindex="-1" data-i18n="segments.tabBusiness">MYPEs</button>
 </div>
-          <div class="segments__grid">
+          <div class="segments__grid" data-reveal style="--rd:.08s">
             <article class="segment-card" id="panel-home">
               <div>
                 <span class="segment-card__badge" data-i18n="segments.homeowner.badge">Hogar</span>

@@ -1,4 +1,31 @@
-node_modules
-*.mp4
-.idea/
+# Dependencies
+node_modules/
 
+# Build & framework caches
+dist/
+build/
+.angular/
+.next/
+.vite/
+.cache/
+
+# Media
+*.mp4
+
+# IDE & editor files
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & local environment
+*.log
+npm-debug.log*
+.env
+.env.local

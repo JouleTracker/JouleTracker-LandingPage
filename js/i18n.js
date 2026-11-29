@@ -36,7 +36,6 @@ export const translations = {
         "JouleTracker transforma los datos de consumo energético en información clara para ayudarte a comprender, controlar y optimizar el uso de la energía.",
       ctaPrimary: "Comenzar",
       ctaSecondary: "Conocer JouleTracker",
-      scroll: "Desliza para explorar",
       mock: {
         windowTitle: "JouleTracker · Panel de consumo",
         live: "Datos de demostración",
@@ -534,7 +533,6 @@ export const translations = {
         "JouleTracker turns energy consumption data into clear information so you can understand, control and optimize the way energy is used.",
       ctaPrimary: "Get started",
       ctaSecondary: "Discover JouleTracker",
-      scroll: "Scroll to explore",
       mock: {
         windowTitle: "JouleTracker · Consumption dashboard",
         live: "Demo data",
