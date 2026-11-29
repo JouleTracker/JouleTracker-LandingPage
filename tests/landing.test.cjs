@@ -149,13 +149,13 @@ test("Segment tabs switch panels and support keyboard navigation", () => {
   assert.equal(home.focused, true);
 });
 
-test("Hero full-bleed background starts behind glassmorphic navbar", () => {
-  assert.match(html, /class="hero__media"/);
-  assert.match(html, /class="hero__bg-img"/);
-  assert.match(html, /class="hero__overlay"/);
-  assert.match(css, /\.nav\s*\{[\s\S]*backdrop-filter:\s*blur\(12px\)/);
-  assert.match(css, /\.hero__bg-img\s*\{[\s\S]*object-fit:\s*cover/);
-  assert.match(css, /\.hero__bg-img\s*\{[\s\S]*object-position:\s*right center/);
+test("Hero uses crisp split-column layout without washed-out overlay", () => {
+  assert.doesNotMatch(html, /class="hero__overlay"/);
+  assert.match(html, /class="hero__visual"/);
+  assert.match(html, /class="hero__mockup-img"/);
+  assert.match(css, /\.hero__inner\s*\{[\s\S]*grid-template-columns:\s*minmax\(0,\s*1\.05fr\)\s*minmax\(0,\s*1\.15fr\)/);
+  assert.match(css, /\.hero__mockup-img\s*\{[\s\S]*opacity:\s*1/);
+  assert.match(css, /\.hero__mockup-img\s*\{[\s\S]*object-fit:\s*contain/);
 });
 
 test("Frontend auth links and ES/EN language switcher are preserved", () => {
@@ -167,7 +167,6 @@ test("Frontend auth links and ES/EN language switcher are preserved", () => {
 
 test("320px responsive layout and reduced-motion animations are configured", () => {
   assert.match(css, /html\s*\{[\s\S]*overflow-x:\s*hidden/);
-  assert.match(css, /@media\s*\(max-width:\s*767px\)\s*\{[\s\S]*linear-gradient\(\s*180deg/);
   assert.match(css, /@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*\.dash__kpis\s*\{[\s\S]*grid-template-columns:\s*1fr/);
   assert.match(css, /@keyframes\s+scroll-float/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
