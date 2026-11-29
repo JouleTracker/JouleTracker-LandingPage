@@ -268,19 +268,36 @@ window.addEventListener("keydown", (e) => {
 
 /* ---------------- Scroll reveal ---------------- */
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { rootMargin: "-60px 0px", threshold: 0.1 },
-);
+const allReveals = [...document.querySelectorAll("[data-reveal]")];
+const heroReveals = [...document.querySelectorAll(".hero [data-reveal]")];
+const heroRevealSet = new Set(heroReveals);
 
-document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+if (REDUCED || !("IntersectionObserver" in window)) {
+  allReveals.forEach((el) => el.classList.add("is-visible"));
+} else {
+  // Staggered Hero entrance on initial paint
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      heroReveals.forEach((el) => el.classList.add("is-visible"));
+    });
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -40px 0px", threshold: 0.08 },
+  );
+
+  allReveals.forEach((el) => {
+    if (!heroRevealSet.has(el)) revealObserver.observe(el);
+  });
+}
 
 /* ---------------- Charts (smooth SVG paths) ---------------- */
 
