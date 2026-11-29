@@ -149,13 +149,14 @@ test("Segment tabs switch panels and support keyboard navigation", () => {
   assert.equal(home.focused, true);
 });
 
-test("Hero uses crisp split-column layout without washed-out overlay", () => {
+test("Hero expands crisp visual to fill right panel flush below navbar", () => {
   assert.doesNotMatch(html, /class="hero__overlay"/);
   assert.match(html, /class="hero__visual"/);
   assert.match(html, /class="hero__mockup-img"/);
-  assert.match(css, /\.hero__inner\s*\{[\s\S]*grid-template-columns:\s*minmax\(0,\s*1\.05fr\)\s*minmax\(0,\s*1\.15fr\)/);
-  assert.match(css, /\.hero__mockup-img\s*\{[\s\S]*opacity:\s*1/);
-  assert.match(css, /\.hero__mockup-img\s*\{[\s\S]*object-fit:\s*contain/);
+  assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__visual\s*\{[\s\S]*right:\s*0/);
+  assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__mockup-img\s*\{[\s\S]*object-fit:\s*cover/);
+  assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__mockup-img\s*\{[\s\S]*object-position:\s*left center/);
+  assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__mockup-img\s*\{[\s\S]*border-radius:\s*0/);
 });
 
 test("Frontend auth links and ES/EN language switcher are preserved", () => {
