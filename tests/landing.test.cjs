@@ -18,6 +18,10 @@ const i18n = fs.readFileSync(
   path.join(root, "js/i18n.js"), "utf8"
 );
 
+const css = fs.readFileSync(
+  path.join(root, "css/styles.css"), "utf8"
+);
+
 test("US-07: Benefits section and navigation exist", () => {
   assert.match(html, /id="beneficios"/);
   assert.match(html, /data-nav="beneficios"/);
@@ -143,4 +147,29 @@ test("Segment tabs switch panels and support keyboard navigation", () => {
   assert.equal(panelHome.hidden, false);
   assert.equal(panelBusiness.hidden, true);
   assert.equal(home.focused, true);
+});
+
+test("Hero full-bleed background starts behind glassmorphic navbar", () => {
+  assert.match(html, /class="hero__media"/);
+  assert.match(html, /class="hero__bg-img"/);
+  assert.match(html, /class="hero__overlay"/);
+  assert.match(css, /\.nav\s*\{[\s\S]*backdrop-filter:\s*blur\(12px\)/);
+  assert.match(css, /\.hero__bg-img\s*\{[\s\S]*object-fit:\s*cover/);
+  assert.match(css, /\.hero__bg-img\s*\{[\s\S]*object-position:\s*right center/);
+});
+
+test("Frontend auth links and ES/EN language switcher are preserved", () => {
+  assert.match(html, /https:\/\/jouletracker-front\.onrender\.com\/login/);
+  assert.match(html, /https:\/\/jouletracker-front\.onrender\.com\/registro/);
+  assert.match(html, /data-lang="es"/);
+  assert.match(html, /data-lang="en"/);
+});
+
+test("320px responsive layout and reduced-motion animations are configured", () => {
+  assert.match(css, /html\s*\{[\s\S]*overflow-x:\s*hidden/);
+  assert.match(css, /@media\s*\(max-width:\s*767px\)\s*\{[\s\S]*linear-gradient\(\s*180deg/);
+  assert.match(css, /@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*\.dash__kpis\s*\{[\s\S]*grid-template-columns:\s*1fr/);
+  assert.match(css, /@keyframes\s+scroll-float/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(js, /IntersectionObserver/);
 });
