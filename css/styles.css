@@ -1272,20 +1272,26 @@ body.drawer-open {
 }
 
 .soft-float {
-  animation: soft-float 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: soft-float 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .soft-float-slow {
-  animation: soft-float 9s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: soft-float 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes soft-float {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
@@ -2556,21 +2562,51 @@ body.drawer-open {
   left: 14px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.92);
+  background: rgb(255 255 255 / 0.94);
   color: var(--ink-950);
   font-size: 12px;
   font-weight: 700;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .about__float {
   position: absolute;
-  top: -16px;
-  right: -12px;
+  top: -12px;
+  right: 12px;
   background: var(--secondary-700);
   color: #fff;
   border-radius: 14px;
   padding: 12px 16px;
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: 0 12px 28px -12px rgb(15 23 42 / 0.28);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .about__visual:not(.is-visible) .about__float,
+.js .about__visual:not(.is-visible) .about__tag {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  animation: none;
+}
+
+.js .about__visual.is-visible .about__float.soft-float {
+  animation: soft-float 6.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+}
+
+.about__visual:hover .about__float {
+  animation-play-state: paused;
+  transform: translate3d(0, -4px, 0);
+}
+
+.about__visual:hover .about__tag {
+  transform: translate3d(0, -2px, 0);
 }
 
 .about__float-value {
@@ -4155,7 +4191,9 @@ body.drawer-open {
   .feature-card,
   .t-card,
   .btn,
-  .btn__icon {
+  .btn__icon,
+  .about__float,
+  .about__tag {
     transition: none !important;
     animation: none !important;
     transform: none !important;

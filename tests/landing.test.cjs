@@ -170,6 +170,9 @@ test("320px responsive layout and reduced-motion animations are configured", () 
   assert.doesNotMatch(css, /hero__scroll/);
   assert.match(css, /html\s*\{[\s\S]*overflow-x:\s*hidden/);
   assert.match(css, /@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*\.dash__kpis\s*\{[\s\S]*grid-template-columns:\s*1fr/);
+  assert.match(css, /\.about__float\s*\{[\s\S]*translate3d\(0,\s*0,\s*0\)/);
+  assert.match(css, /\.about__float\s*\{[\s\S]*cubic-bezier\(0\.22,\s*1,\s*0\.36,\s*1\)/);
+  assert.match(css, /\.about__float\s*\{[\s\S]*will-change:\s*transform,\s*opacity/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(js, /IntersectionObserver/);
 });
