@@ -153,9 +153,9 @@ test("Hero expands crisp visual to fill right panel flush below navbar", () => {
   assert.doesNotMatch(html, /class="hero__overlay"/);
   assert.match(html, /class="hero__visual"/);
   assert.match(html, /class="hero__mockup-img"/);
-  assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__visual\s*\{[\s\S]*right:\s*0/);
+  assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__visual\s*\{[\s\S]*width:\s*56vw/);
   assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__mockup-img\s*\{[\s\S]*object-fit:\s*cover/);
-  assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__mockup-img\s*\{[\s\S]*object-position:\s*left center/);
+  assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__mockup-img\s*\{[\s\S]*object-position:\s*82% center/);
   assert.match(css, /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*\.hero__mockup-img\s*\{[\s\S]*border-radius:\s*0/);
 });
 
