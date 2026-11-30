@@ -57,6 +57,23 @@ test("Registration links preserve account types", () => {
   assert.match(html, /accountType=business/);
 });
 
+test("US-09: Solution includes overload alerts, cost estimates, and dashboard cost KPI", async () => {
+  assert.match(html, /data-i18n="solution\.features\.6\.title"/);
+  assert.match(html, /data-i18n="solution\.features\.7\.title"/);
+  assert.match(html, /data-i18n="dashboard\.kpis\.3\.label"/);
+
+  const url = "data:text/javascript;base64," +
+    Buffer.from(i18n).toString("base64");
+  const { translations } = await import(url);
+
+  for (const lang of Object.values(translations)) {
+    assert.equal(lang.solution.features.length, 8);
+    assert.ok(lang.solution.features[6].title);
+    assert.ok(lang.solution.features[7].title);
+    assert.ok(lang.dashboard.kpis[3].label);
+  }
+});
+
 test("Benefits and segments have bilingual translations", async () => {
   const url = "data:text/javascript;base64," +
     Buffer.from(i18n).toString("base64");
