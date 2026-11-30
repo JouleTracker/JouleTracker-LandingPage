@@ -112,6 +112,14 @@ export const translations = {
           title: "Historial",
           desc: "Consulta información anterior para reconocer patrones.",
         },
+        {
+          title: "Alertas de sobrecarga",
+          desc: "Recibe avisos inmediatos cuando un circuito o dispositivo supera su umbral de consumo o potencia.",
+        },
+        {
+          title: "Estimaciones de costo eléctrico",
+          desc: "Calcula tu gasto energético proyectado en tiempo real según tu consumo acumulado y tarifa.",
+        },
       ],
       videoEyebrow: "About the Product",
       videoTitle: "Conoce JouleTracker en acción",
@@ -145,7 +153,7 @@ export const translations = {
         { label: "Consumo actual", delta: "−8% vs. ayer" },
         { label: "Hoy", delta: "Estable" },
         { label: "Semana", delta: "−5% vs. anterior" },
-        { label: "Dispositivos activos", delta: "3 espacios" },
+        { label: "Costo estimado", delta: "−8% vs. mes anterior" },
       ],
       chart: { title: "Consumo por hora", range: "Hoy · 00:00 – 23:00" },
       distribution: {
@@ -609,6 +617,14 @@ export const translations = {
           title: "History",
           desc: "Browse previous information to recognize patterns.",
         },
+        {
+          title: "Overload alerts",
+          desc: "Receive instant warnings whenever a circuit or appliance exceeds its power or consumption threshold.",
+        },
+        {
+          title: "Electricity cost estimates",
+          desc: "Track projected electricity spending in real time based on your cumulative kWh usage and tariff.",
+        },
       ],
       videoEyebrow: "About the Product",
       videoTitle: "See JouleTracker in action",
@@ -642,7 +658,7 @@ export const translations = {
         { label: "Current consumption", delta: "−8% vs. yesterday" },
         { label: "Today", delta: "Stable" },
         { label: "Week", delta: "−5% vs. previous" },
-        { label: "Active devices", delta: "3 spaces" },
+        { label: "Estimated cost", delta: "−8% vs. last month" },
       ],
       chart: { title: "Consumption by hour", range: "Today · 00:00 – 23:00" },
       distribution: {
